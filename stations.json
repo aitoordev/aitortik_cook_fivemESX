@@ -1,0 +1,98 @@
+[
+    {
+        "id": 1,
+        "label": "Cocina 1",
+        "fryer": {
+            "coords": {
+                "z": 30.6876,
+                "x": 448.4459,
+                "y": -987.4119
+            },
+            "model": true,
+            "heading": 0.0,
+            "enabled": true
+        },
+        "grill": {
+            "coords": {
+                "z": 30.6875991821289,
+                "x": 447.0458984375,
+                "y": -987.4119262695313
+            },
+            "model": true,
+            "heading": 0.0,
+            "enabled": true
+        }
+    },
+    {
+        "id": 2,
+        "label": "Cocina 2",
+        "fryer": {
+            "coords": {
+                "z": 35.9356,
+                "x": 607.1392,
+                "y": -1010.7039
+            },
+            "model": true,
+            "heading": 50.27124786376953,
+            "enabled": true
+        },
+        "grill": {
+            "coords": {
+                "z": 35.9356,
+                "x": 606.2444,
+                "y": -1011.7806
+            },
+            "model": true,
+            "heading": 50.27124786376953,
+            "enabled": true
+        }
+    },
+    {
+        "id": 4,
+        "label": "Test",
+        "fryer": {
+            "coords": {
+                "z": 28.3008,
+                "x": -66.7119,
+                "y": -1741.8361
+            },
+            "model": true,
+            "heading": 104.9740982055664,
+            "enabled": true
+        },
+        "grill": {
+            "coords": {
+                "z": 28.3008,
+                "x": -66.3502,
+                "y": -1743.1886
+            },
+            "model": false,
+            "heading": 104.9740982055664,
+            "enabled": true
+        }
+    },
+    {
+        "id": 5,
+        "label": "bahamas",
+        "fryer": {
+            "coords": {
+                "z": 29.3195,
+                "x": -1394.7924,
+                "y": -600.9246
+            },
+            "model": true,
+            "heading": 226.98202514648438,
+            "enabled": false
+        },
+        "grill": {
+            "coords": {
+                "z": 29.3195,
+                "x": -1393.8373,
+                "y": -599.901
+            },
+            "model": false,
+            "heading": 226.98202514648438,
+            "enabled": true
+        }
+    }
+]

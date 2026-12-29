@@ -1,0 +1,254 @@
+* {
+    box-sizing: border-box;
+    cursor: none !important; /* el cursor es la espátula */
+    user-select: none;
+}
+
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #fff;
+}
+
+#app {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, .12), rgba(0, 0, 0, .7));
+}
+#app.show { display: block; }
+
+/* ---------- Cabecera ---------- */
+#topbar {
+    position: absolute;
+    top: 3vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    background: rgba(15, 15, 20, .88);
+    padding: 10px 24px;
+    border-radius: 14px;
+    font-weight: 600;
+}
+#title { font-size: 20px; }
+#stats { font-size: 16px; color: #ffd27a; }
+
+#help {
+    position: absolute;
+    top: 11vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(820px, 92vw);
+    text-align: center;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #e9e9ee;
+    background: rgba(15, 15, 20, .72);
+    padding: 10px 18px;
+    border-radius: 12px;
+}
+#help b { color: #ffd27a; }
+#help .esc { color: #9a9aa6; margin-left: 8px; }
+
+/* ---------- Tablero ---------- */
+#board {
+    position: absolute;
+    bottom: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1120px, 95vw);
+    display: grid;
+    grid-template-columns: 210px 1fr 210px;
+    gap: 22px;
+    align-items: end;
+}
+
+.panel {
+    background: rgba(18, 18, 24, .9);
+    border: 2px solid rgba(255, 255, 255, .12);
+    border-radius: 18px;
+    padding: 14px;
+    min-height: 270px;
+}
+.label {
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 12px;
+    color: #cfcfd8;
+}
+#trayItems, #plateItems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+#plate {
+    border-color: rgba(255, 255, 255, .28);
+    background: radial-gradient(circle at center, rgba(240, 240, 245, .2), rgba(18, 18, 24, .9) 72%);
+}
+#plate.over, .slot.over { outline: 3px dashed #5de07a; outline-offset: 2px; }
+
+/* ---------- Parrilla (efecto 3D) ---------- */
+#grill {
+    --f: 55%;
+    --w: 80%;
+    display: flex;
+    gap: 26px;
+    justify-content: center;
+    align-items: center;
+    min-height: 270px;
+    padding: 34px 30px;
+    border-radius: 22px;
+    border: 6px solid #0e0e10;
+    background:
+        radial-gradient(ellipse at center, rgba(255, 110, 30, .5), rgba(0, 0, 0, 0) 72%),
+        repeating-linear-gradient(90deg, #3a3a3f 0 9px, #18181b 9px 22px);
+    box-shadow: 0 30px 40px rgba(0, 0, 0, .6), inset 0 0 40px rgba(255, 90, 0, .4);
+    transform: perspective(900px) rotateX(24deg);
+    transform-origin: center bottom;
+}
+
+.slot {
+    position: relative;
+    width: 128px;
+    height: 160px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, .3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+.cell { width: 96px; height: 96px; }
+
+.bar {
+    position: relative;
+    width: 110px;
+    height: 10px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #44566a 0 var(--f), #3fbf5f var(--f) var(--w), #d9462c var(--w) 100%);
+    opacity: 0;
+    transition: opacity .2s;
+}
+.slot.busy .bar { opacity: 1; }
+.mark {
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 4px;
+    height: 18px;
+    background: #fff;
+    border-radius: 2px;
+    box-shadow: 0 0 6px #fff;
+    transform: translateX(-50%);
+}
+.side { font-size: 12px; color: #ddd; height: 14px; }
+
+/* ---------- Hamburguesa ---------- */
+.burger {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    touch-action: none;
+}
+.patty {
+    --top: rgb(217, 103, 122);
+    --rim: rgb(217, 103, 122);
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 9px solid var(--rim);
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .3), transparent 45%),
+        radial-gradient(circle, var(--top) 0 100%);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, .55), inset 0 -6px 10px rgba(0, 0, 0, .35);
+    transition: transform .08s;
+}
+.burger.mini { width: 70px; height: 70px; }
+.burger.lifted { opacity: .25; }
+.burger.ghost {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 50;
+    filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .5));
+}
+.burger.warn .patty { animation: tremble .16s infinite; }
+.burger.flip { animation: flip .52s ease-in-out; }
+.burger.burnt-out { animation: burnt .9s ease-out forwards; pointer-events: none; }
+
+@keyframes tremble {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-2px, 1px); }
+    75% { transform: translate(2px, -1px); }
+}
+@keyframes flip {
+    0%   { transform: perspective(500px) translateY(0) rotateX(0deg); }
+    50%  { transform: perspective(500px) translateY(-80px) rotateX(180deg) scale(1.12); }
+    100% { transform: perspective(500px) translateY(0) rotateX(360deg); }
+}
+@keyframes burnt {
+    0%   { opacity: 1; transform: translateY(0) scale(1); filter: brightness(.6); }
+    100% { opacity: 0; transform: translateY(-40px) scale(.7); filter: brightness(.2) blur(3px); }
+}
+
+/* ---------- Textos flotantes ---------- */
+.pop {
+    position: fixed;
+    z-index: 80;
+    pointer-events: none;
+    font-weight: 800;
+    font-size: 22px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .9), 0 0 2px #000;
+    animation: floatUp 1.6s ease-out forwards;
+}
+.pop.big { font-size: 30px; }
+@keyframes floatUp {
+    0%   { opacity: 0; margin-top: 10px; }
+    15%  { opacity: 1; }
+    100% { opacity: 0; margin-top: -70px; }
+}
+
+#banner {
+    display: none;
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 46px;
+    font-weight: 800;
+    padding: 14px 34px;
+    border-radius: 18px;
+    background: rgba(15, 15, 20, .9);
+    text-shadow: 0 3px 8px rgba(0, 0, 0, .8);
+    z-index: 90;
+}
+#banner.show { display: block; }
+
+/* ---------- Espátula (cursor) ---------- */
+#spatula {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 100;
+    will-change: transform;
+}
+#spatula svg {
+    position: absolute;
+    left: -34px;
+    top: -89px;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .55));
+    transition: transform .1s;
+}
+#spatula.hold svg { transform: rotate(-8deg); }
