@@ -21,3 +21,16 @@ Permission is hereby granted to use, copy, modify, and redistribute this softwar
 7. **No Commercial Redistribution:** Selling this software, including modified versions, is strictly prohibited without prior written permission from the original author.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+
+THIRD-PARTY ASSETS
+
+This project may include original GTA V game assets,
+including props, models and other resources.
+
+These assets remain the property of their respective
+rights holders and are not covered by the author's
+custom license.
+
+This license applies only to the original code and
+original contributions made by the author.
