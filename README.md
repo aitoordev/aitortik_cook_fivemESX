@@ -1,2 +1,15 @@
-# aitortik_cook_fivemESX
-Interactive cooking system for FiveM ESX featuring custom 3D models, immersive animations and unique minigames for a realistic cooking experience.
+# Advanced Cooking System - ESX
+
+An immersive and interactive cooking system for FiveM, 
+developed for the ESX framework.
+
+Features custom 3D models, interactive minigames and 
+realistic cooking mechanics to enhance the roleplay 
+experience.
+
+## Features
+- Custom 3D models
+- Interactive cooking minigames
+- Immersive cooking mechanics
+- Realistic animations and interactions
+- ESX framework integration
